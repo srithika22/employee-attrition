@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/venka/Documents/Lab-Extrenal/mlruns/1/models/m-00378b75e41d4a208f408e6e2367c0db/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.14.6
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.0
+    skops_trusted_types: null
+mlflow_version: 3.15.2
+model_id: m-00378b75e41d4a208f408e6e2367c0db
+model_size_bytes: 2715
+model_uuid: m-00378b75e41d4a208f408e6e2367c0db
+prompts: null
+run_id: dc2e79dc73da4dbba058cda1f03ab18d
+utc_time_created: '2026-12-07 04:06:47.576495'
