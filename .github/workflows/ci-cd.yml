@@ -1,0 +1,37 @@
+name: Employee Attrition CI-CD
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Code validation
+        run: python -m compileall pipeline.py test_pipeline.py validate.py
+
+      - name: Run tests
+        run: pytest -v
+
+      - name: Train model
+        run: python pipeline.py
+
+      - name: Validate performance
+        run: python validate.py
+
+      - name: Upload model
+        uses: actions/upload-artifact@v4
+        with:
+          name: trained-model
+          path: |
+            best_model.pkl
+            metrics.json
